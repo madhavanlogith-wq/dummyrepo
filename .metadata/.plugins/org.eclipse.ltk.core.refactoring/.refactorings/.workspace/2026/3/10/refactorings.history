@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename resource &apos;Navigator&apos; to &apos;SeleniumNavigationApi&apos;" description="Rename resource &apos;Navigator&apos;" flags="7" id="org.eclipse.ltk.core.refactoring.rename.resource" input="/Navigator" name="SeleniumNavigationApi" stamp="1772420094349" updateReferences="true"/>
+</session>

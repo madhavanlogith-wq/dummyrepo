@@ -1,0 +1,7 @@
+package orangehrmpractice;
+
+
+
+public class AddVacancyTest {
+	@BeforeSuite
+}

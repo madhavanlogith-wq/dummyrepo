@@ -1,0 +1,10 @@
+package genericutility;
+
+import java.io.FileInputStream;
+import java.io.FileNotFoundException;
+
+public class ExcelUtility {
+	public void openExcel(String filepath) throws FileNotFoundException {
+		FileInputStream fis = new FileInputStream(filepath);
+	}
+}

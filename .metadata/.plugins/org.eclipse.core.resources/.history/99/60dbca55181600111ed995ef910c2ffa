@@ -1,0 +1,5 @@
+package interrogationapi;
+
+public class CurrentUrl {
+
+}

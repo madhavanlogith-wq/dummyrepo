@@ -1,0 +1,8 @@
+package genericutility;
+
+public class BaseClass {
+	@BeforeSuite
+	public void configSuite() {
+		
+	}
+}

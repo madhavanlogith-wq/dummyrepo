@@ -1,0 +1,21 @@
+package objectrepository;
+
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+
+public class DashBoardPage {
+	@FindBy(css = "[href='/web/index.php/recruitment/viewRecruitmentModule']")
+	WebElement recuirementLink;
+
+	public WebElement getRecuirementLink() {
+		return recuirementLink;
+	}
+
+	public void clickRecuirementLink() {
+		getRecuirementLink().click();
+	}
+	
+	public void clickRecuirement() {
+		clickRecuirementLink();
+	}
+}

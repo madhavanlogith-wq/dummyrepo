@@ -1,0 +1,47 @@
+package GenerocUtility;
+
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+
+import org.apache.poi.EncryptedDocumentException;
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Sheet;
+import org.apache.poi.ss.usermodel.Workbook;
+import org.apache.poi.ss.usermodel.WorkbookFactory;
+
+public class ExcelUtility {
+	public String getDataFromSingleCell(String filePath,String sheetName ,int rowNo,int colNo) throws EncryptedDocumentException, IOException {
+		FileInputStream fis = new FileInputStream(filePath);
+		Workbook workbook = WorkbookFactory.create(fis);
+		Sheet sheet = workbook.getSheet(sheetName);
+		String data = sheet.getRow(rowNo).getCell(colNo).getStringCellValue();
+		return data;
+	}
+	
+	public void writeDataInTheCell(String filePath , String sheetName , int rowNo , int colNo,String data) throws EncryptedDocumentException, IOException {
+		FileInputStream fis = new FileInputStream(filePath);
+		Workbook workbook = WorkbookFactory.create(fis);
+		Sheet sheet = workbook.getSheet(sheetName);
+		if(sheet==null) {
+			workbook.createSheet(sheetName);
+		}
+		Row row = sheet.getRow(rowNo);
+		if(row==null) {
+			sheet.createRow(rowNo);
+		}
+		Cell cell =row.getCell(colNo);
+		if(cell==null) {
+			row.createCell(colNo);
+		}
+		cell.setCellValue(data);
+		
+		// To save the data
+		FileOutputStream fos = new FileOutputStream(filePath);
+		workbook.write(fos);
+		
+		fos.close();
+		workbook.close();
+	}
+}

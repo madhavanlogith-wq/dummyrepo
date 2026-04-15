@@ -1,0 +1,22 @@
+package genericutility;
+
+import java.time.Duration;
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebDriver.Timeouts;
+
+public class WebDriverUtility {
+	WebDriver driver;
+	public WebDriverUtility(WebDriver driver) {
+		this.driver=driver;
+	}
+	public void maximizeWindow() {
+		driver.manage().window().maximize();
+	}
+	public void minimizeWindow() {
+		driver.manage().window().minimize();
+	}
+	public void waitForPageToLoad(long secondstolaod) {
+		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(secondstolaod));
+	}
+}

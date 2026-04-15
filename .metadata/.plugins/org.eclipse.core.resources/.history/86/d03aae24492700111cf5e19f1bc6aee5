@@ -1,0 +1,31 @@
+package GenerocUtility;
+
+import org.openqa.selenium.Keys;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Action;
+import org.openqa.selenium.interactions.Actions;
+
+public class ActionsHelper {
+	WebDriver driver;
+	Actions act;
+	public ActionsHelper(WebDriver driver) {
+		this.driver=driver;
+	}
+	
+	public void clickOnElement(WebElement element) {
+		act.moveToElement(element).click().perform();
+	}
+	
+	public void navigateDownDropDown(WebElement element , int keysCount) {
+		
+	    Actions action = act.click(element).pause(3000);
+
+
+	    for (int i = 0; i < keysCount; i++) {
+	        action.
+	    }
+
+	    action.sendKeys(Keys.ENTER).perform();
+	}
+}
